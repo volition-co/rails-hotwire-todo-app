@@ -15,6 +15,17 @@ Rails.application.configure do
   # Enable server timing.
   config.server_timing = true
 
+  if ENV["AGENT_WEB_HOST"].present?
+    config.hosts << ENV["AGENT_WEB_HOST"]
+    config.action_dispatch.default_headers.delete("X-Frame-Options")
+    config.session_store(
+      :cookie_store,
+      key: "_rails_hotwire_todo_app_session",
+      same_site: :none,
+      secure: true
+    )
+  end
+
   # Enable/disable Action Controller caching. By default Action Controller caching is disabled.
   # Run rails dev:cache to toggle Action Controller caching.
   if Rails.root.join("tmp/caching-dev.txt").exist?
